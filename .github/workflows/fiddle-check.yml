@@ -1,0 +1,16 @@
+name: fiddle-check
+run-name: fiddle-${{ inputs.fiddle_effect_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      fiddle_effect_id:
+        description: "Echoed into run-name so a fresh process can locate this run"
+        required: true
+concurrency:
+  group: fiddle-${{ inputs.fiddle_effect_id }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the check fiddle requested"
